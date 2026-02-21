@@ -41,11 +41,11 @@ public class DataPayloadGenerator {
     /**
      * Generate multiple records from Salesforce
      */
-    public List<Object> generateMultipleFromSalesforce(String sobjectName, Map<String, String> fieldMappings, Integer limit) {
+    public List<Object> generateMultipleFromSalesforce(String sobjectName, Map<String, String> fieldMappings, Integer limits) {
         try {
             String query = buildDynamicSOQL(sobjectName, fieldMappings);
-            if (limit > 0) {
-                query += ' LIMIT ' + limit;
+            if (limits > 0) {
+                query += ' LIMIT ' + limits;
             }
             
             List<SObject> records = Database.query(query);
